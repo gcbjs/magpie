@@ -50,7 +50,7 @@ export class QwenCodeProvider implements AIProvider {
     return new Promise((resolve, reject) => {
       // qwen -p - reads from stdin; -y auto-approves; text output
       // Limit session turns to prevent autonomous tool abuse (e.g., fetching GitHub data that leaks revert info)
-      const args = ['-p', '-', '-y', '--max-session-turns', '5', '--output-format', 'text']
+      const args = ['-p', '-', '-y', '--max-session-turns', '10', '--output-format', 'text']
       const child = spawn('qwen', args, {
         cwd: this.cwd,
         stdio: ['pipe', 'pipe', 'pipe']
@@ -88,7 +88,7 @@ export class QwenCodeProvider implements AIProvider {
 
   private async *runQwenStream(prompt: string, systemPrompt?: string): AsyncGenerator<string, void, unknown> {
     // Limit session turns to prevent autonomous tool abuse
-    const args = ['-p', '-', '-y', '--max-session-turns', '5', '--output-format', 'text']
+    const args = ['-p', '-', '-y', '--max-session-turns', '10', '--output-format', 'text']
 
     const child = spawn('qwen', args, {
       cwd: this.cwd,
